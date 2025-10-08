@@ -1,0 +1,21 @@
+version: "3"
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - fastcgi_backend
+    networks:
+      - cgi_network
+
+  fastcgi_backend:
+    build: ./fastcgi
+    networks:
+      - cgi_network
+
+networks:
+  cgi_network:
+    driver: bridge
